@@ -1,58 +1,9 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Important Question 😜</title>
-    <style>
-        body {
-            text-align: center;
-            font-family: Arial, sans-serif;
-            margin-top: 150px;
-        }
-
-        button {
-            padding: 15px 30px;
-            font-size: 18px;
-            margin: 20px;
-            cursor: pointer;
-            position: absolute;
-        }
-
-        #yesBtn {
-            position: static;
-        }
-
-        #message {
-            margin-top: 50px;
-            font-size: 22px;
-            color: green;
-        }
-    </style>
-</head>
-<body>
-
-    <h1>Are you a good person? 😁</h1>
-
-    <button id="yesBtn" onclick="showMessage()">Yes</button>
-    <button id="noBtn">No</button>
-
-    <div id="message"></div>
-
-    <script>
-        const noBtn = document.getElementById("noBtn");
-
-        noBtn.addEventListener("mouseover", function () {
-            const x = Math.random() * window.innerWidth - 100;
-            const y = Math.random() * window.innerHeight - 100;
-
-            noBtn.style.left = x + "px";
-            noBtn.style.top = y + "px";
-        });
-
-        function showMessage() {
-            document.getElementById("message").innerHTML = 
-            "✅ Ok! You are a good person 😎🔥";
-        }
-    </script>
-
-</body>
-</html>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SeismoVision | Seismic Analytics</title><style>
+*{box-sizing:border-box}body{margin:0;background:#08111f;color:#e4edf9;font:15px system-ui,sans-serif}header{padding:22px 5%;border-bottom:1px solid #26364c;display:flex;justify-content:space-between;align-items:center}b.logo{font-size:25px;color:#52e0d0}small,.muted{color:#9aafc7}main{max-width:1400px;margin:auto;padding:30px 4%}h1{font-size:clamp(26px,4vw,42px);margin:10px 0}h2{font-size:18px}p{line-height:1.6}.tag{color:#52e0d0;letter-spacing:2px;font-size:12px}.panel,.metric{background:#101e30;border:1px solid #263a51;border-radius:15px;padding:20px}.controls{display:flex;flex-wrap:wrap;gap:15px;align-items:end}label{display:block;color:#aabbd0;font-size:13px;margin-bottom:7px}input,select,button{background:#172b41;color:#e4edf9;border:1px solid #38516a;padding:12px;border-radius:8px;max-width:100%;font:inherit}button{cursor:pointer}button.primary{background:#52e0d0;color:#08212a;font-weight:bold;border:0}button:hover{filter:brightness(1.15)}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}.metric strong{display:block;font-size:27px;margin-top:9px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}canvas{width:100%;height:250px;display:block}.track{height:14px;background:#29394b;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;transition:width .4s}#risk{font-size:42px;font-weight:bold;margin:10px 0}footer{padding:25px;text-align:center;color:#9aafc7}#status{color:#52e0d0;overflow-wrap:anywhere}.steps{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0;color:#9aafc7}.steps span{background:#142338;padding:10px;border-radius:8px} @media(max-width:700px){.grid{grid-template-columns:1fr}header{gap:10px;flex-wrap:wrap}}
+</style></head><body><header><b class="logo">◈ SeismoVision</b><small>SIMATS ENGINEERING · UBA0631</small></header><main><div class="tag">APPLIED MATHEMATICS / RESEARCH DASHBOARD</div><h1>Earthquake signal analysis</h1><p class="muted">Fourier transform & structural resonance screening</p><div class="steps"><span>01 · Acquisition</span><span>02 · Preprocessing</span><span>03 · FFT</span><span>04 · Risk assessment</span></div><section class="panel"><h2>Signal acquisition & configuration</h2><div class="controls"><div><label>Upload CSV (time, acceleration in g)</label><input id="file" type="file" accept=".csv"></div><div><label>Building natural frequency (Hz)</label><input id="building" type="number" min="0.1" max="8" step="0.1" value="2.5"></div><div><label>Simulation dataset</label><select id="scenario"><option value="medium">Moderate signal</option><option value="low">Weak signal</option><option value="high">Resonant signal</option></select></div><button id="demo">Load simulation</button><button class="primary" id="run">Run analysis</button><button id="export">Export report</button></div><p id="status" role="status">Ready</p><small>Band-pass: 0.1–8 Hz · CSV must have uniform time intervals in seconds.</small></section><div class="metrics" id="metrics"></div><div class="grid"><section class="panel"><h2>01 / Raw seismic waveform</h2><canvas id="raw"></canvas><small>Time (s) · Acceleration (g)</small></section><section class="panel"><h2>02 / Filtered waveform</h2><canvas id="filtered"></canvas><small>Time (s) · Acceleration (g)</small></section><section class="panel"><h2>03 / Fourier amplitude spectrum</h2><canvas id="spectrum"></canvas><small>Frequency (Hz) · Normalized amplitude · Dashed line: building frequency</small></section><section class="panel"><h2>04 / Illustrative damage risk</h2><div id="risk">—</div><div class="track"><div class="fill" id="bar"></div></div><p id="detail"></p><small>Educational heuristic only. Not a validated structural safety assessment or earthquake prediction.</small></section></div><section class="panel" style="margin-top:16px"><h2>Mathematical methodology</h2><p>Remove mean → FFT → retain frequencies 0.1–8 Hz → inverse FFT → normalized spectrum.</p><p>X[k] = Σ x[n] exp(−j2πkn/N). Dominant frequency = maximum spectral magnitude. Δf = |f₍d₎ − f₍b₎|. Energy proxy = Σ a² Δt. Risk index = 50 × resonance score + 50 × energy score, where resonance = exp(−(Δf/0.5)²), energy score = min(1, RMS / 0.12 g).</p><small>Thresholds: below 30 low, 30–69.99 medium, 70 or above high. Weights and thresholds are demonstration assumptions, not engineering standards.</small></section></main><footer>SeismoVision · Academic research prototype · SIMATS Engineering</footer><script>
+const $=id=>document.getElementById(id);let data=null,report=null,plots=[];function fft(r,i,inverse=false){let n=r.length;for(let j=0,k=1;k<n;k++){let b=n>>1;while(j&b){j^=b;b>>=1}j^=b;if(k<j){[r[k],r[j]]=[r[j],r[k]];[i[k],i[j]]=[i[j],i[k]]}}for(let m=2;m<=n;m*=2){let a=(inverse?2:-2)*Math.PI/m;for(let k=0;k<n;k+=m){for(let j=0;j<m/2;j++){let u=k+j,v=u+m/2,c=Math.cos(a*j),s=Math.sin(a*j),x=r[v]*c-i[v]*s,y=r[v]*s+i[v]*c;r[v]=r[u]-x;i[v]=i[u]-y;r[u]+=x;i[u]+=y}}}if(inverse)for(let k=0;k<n;k++){r[k]/=n;i[k]/=n}}
+function simulate(type){let f={low:1,medium:.141,high:2.5}[type],a={low:.035,medium:.34,high:.65}[type],n=type==='medium'?36000:4000;let t=[],y=[];for(let k=0;k<n;k++){let x=k/20,e=Math.exp(-Math.pow((k/n-.5)/.22,2));t.push(x);y.push(a*e*(Math.sin(2*Math.PI*f*x)+.15*Math.sin(2*Math.PI*3.2*x))+.012*Math.sin(2*Math.PI*9*x)+.02)}data={t,y,name:'Synthetic '+type+' dataset'};analyze()}
+function parse(text,name){let lines=text.trim().replace(/^\uFEFF/,'').split(/\r?\n/),t=[],y=[];if(!/^time\s*,\s*acceleration\s*$/i.test(lines.shift().trim()))throw Error('Expected CSV header: time,acceleration');for(let line of lines){if(!line.trim())continue;let p=line.split(',');if(p.length!==2||p.some(v=>!v.trim()))throw Error('Invalid CSV row');let [a,b]=p.map(Number);if(!Number.isFinite(a)||!Number.isFinite(b))throw Error('Non-numeric CSV value');t.push(a);y.push(b)}if(t.length<32||t.length>262144)throw Error('Use 32–262144 samples');let dt=(t.at(-1)-t[0])/(t.length-1);if(dt<=0||t.some((v,k)=>k&&Math.abs(v-t[k-1]-dt)>dt*.01))throw Error('Time intervals must be uniform and increasing');if(1/dt<=16)throw Error('Sampling frequency must exceed 16 Hz for the 8 Hz filter');return {t,y,name}}
+function analyze(){try{if(!data)throw Error('Load a dataset first');let fb=Number($('building').value);if(!Number.isFinite(fb)||fb<.1||fb>8)throw Error('Building frequency must be 0.1–8 Hz');let {t,y,name}=data,n=y.length,dt=(t.at(-1)-t[0])/(n-1),fs=1/dt,N=2**Math.ceil(Math.log2(n)),mean=y.reduce((a,b)=>a+b,0)/n,r=new Float64Array(N),i=new Float64Array(N);y.forEach((v,k)=>r[k]=v-mean);fft(r,i);let freq=[],amp=[],peak=0,fd=0;for(let k=0;k<N;k++){let f=Math.min(k,N-k)*fs/N;if(f<.1||f>8){r[k]=0;i[k]=0}if(k<=N/2&&f<=8){let m=2*Math.hypot(r[k],i[k])/n;freq.push(f);amp.push(m);if(m>peak){peak=m;fd=f}}}fft(r,i,true);let clean=Array.from(r.slice(0,n)),sum=clean.reduce((a,b)=>a+b*b,0),rms=Math.sqrt(sum/n),delta=Math.abs(fd-fb),score=peak<1e-10?0:50*Math.exp(-Math.pow(delta/.5,2))+50*Math.min(1,rms/.12),level=score<30?'LOW':score<70?'MEDIUM':'HIGH',color=level==='LOW'?'#52e0a0':level==='MEDIUM'?'#ffc45c':'#ff657c';report={dataset:name,samples:n,sampling_hz:fs,dominant_hz:peak<1e-10?'N/A':fd,building_hz:fb,difference_hz:peak<1e-10?'N/A':delta,energy_g2_s:sum*dt,rms_g:rms,risk_score:score,risk_level:level};let cards=[['Samples',n.toLocaleString()],['Sampling rate',fs.toFixed(2)+' Hz'],['Dominant frequency',peak<1e-10?'N/A':fd.toFixed(3)+' Hz'],['Frequency difference',peak<1e-10?'N/A':delta.toFixed(3)+' Hz'],['Signal energy',(sum*dt).toFixed(3)+' g²s'],['RMS acceleration',rms.toFixed(3)+' g']];$('metrics').innerHTML=cards.map(([a,b])=>`<div class="metric"><small>${a}</small><strong>${b}</strong></div>`).join('');$('risk').textContent=level+' · '+score.toFixed(1);$('risk').style.color=color;$('bar').style.background=color;$('bar').style.width=score+'%';$('detail').textContent=peak<1e-10?'No measurable in-band signal.':'Building frequency '+fb.toFixed(2)+' Hz; dominant frequency '+fd.toFixed(3)+' Hz. Smaller frequency separation can indicate resonance potential.';$('status').textContent='Analysis complete · '+name;plots=[['raw',t,y,'#61a9ff'],['filtered',t,clean,'#52e0d0'],['spectrum',freq,amp.map(v=>peak?v/peak:0),'#ffc45c',fb]];drawAll()}catch(e){$('status').textContent=e.message}}
+function drawAll(){plots.forEach(p=>draw(...p))}function draw(id,x,y,color,marker){let c=$(id),w=c.clientWidth,h=250,d=devicePixelRatio||1;c.width=w*d;c.height=h*d;let g=c.getContext('2d');g.scale(d,d);let l=52,r=w-15,top=15,b=h-30,min=Infinity,max=-Infinity;for(let v of y){min=Math.min(min,v);max=Math.max(max,v)}if(id==='spectrum'){min=0;max=1}if(max===min){max+=1;min-=1}let xx=v=>l+(v-x[0])/(x.at(-1)-x[0])*(r-l),yy=v=>b-(v-min)/(max-min)*(b-top);g.font='11px system-ui';g.fillStyle='#9aafc7';g.strokeStyle='#263a51';for(let j=0;j<=4;j++){let py=top+j*(b-top)/4;g.beginPath();g.moveTo(l,py);g.lineTo(r,py);g.stroke();g.fillText((max-j*(max-min)/4).toFixed(2),2,py+4);let px=l+j*(r-l)/4;g.fillText((x[0]+j*(x.at(-1)-x[0])/4).toFixed(1),px-10,b+18)}g.strokeStyle=color;g.lineWidth=1.2;g.beginPath();for(let k=0;k<y.length;k++){let a=xx(x[k]),z=yy(y[k]);if(k===0)g.moveTo(a,z);else g.lineTo(a,z)}g.stroke();if(marker!==undefined&&marker<=x.at(-1)){g.setLineDash([5,4]);g.strokeStyle='#fff';g.beginPath();g.moveTo(xx(marker),top);g.lineTo(xx(marker),b);g.stroke();g.setLineDash([])}}
+$('file').onchange=async e=>{try{let f=e.target.files[0];if(!f)return;data=parse(await f.text(),f.name);analyze()}catch(err){$('status').textContent=err.message}};$('demo').onclick=()=>simulate($('scenario').value);$('run').onclick=analyze;$('export').onclick=()=>{if(!report)return;let csv=Object.entries(report).map(([k,v])=>k+',"'+String(v).replaceAll('"','""')+'"').join('\n'),url=URL.createObjectURL(new Blob(['parameter,value\n'+csv],{type:'text/csv'})),a=document.createElement('a');a.href=url;a.download='seismic_analysis.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};window.addEventListener('resize',drawAll);simulate('medium');</script></body></html>
